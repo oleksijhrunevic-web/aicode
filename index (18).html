@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер Фінансів — Dashboard</title>
+    <!-- Chart.js для аналітики -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <select id="accountSelect">
+            <option value="all">Усі рахунки</option>
+            <option value="cash">Готівка</option>
+            <option value="card">Картка Monobank</option>
+            <option value="shared">Спільний сімейний</option>
+        </select>
+
+        <div class="balance-box">
+            <span>Баланс:</span>
+            <span id="balanceValue">42,500 ₴</span>
+            <button class="toggle-btn" id="toggleBalanceBtn" title="Приховати суму" aria-label="Приховати баланс">👁️</button>
+        </div>
+
+        <div class="header-controls">
+            <button class="toggle-btn" id="themeToggleBtn" aria-label="Змінити тему">🌙</button>
+            <button class="toggle-btn" aria-label="Сповіщення">🔔</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="dashboard-grid">
+
+        <!-- Колонка 1: Швидке додавання -->
+        <div class="card">
+            <h3>Швидке додавання</h3>
+            <form class="quick-add-form" id="txForm">
+                <div class="amount-input-group">
+                    <input type="text" id="amountInput" placeholder="Сума (напр. 150+40)" required autocomplete="off">
+                    <select id="typeSelect">
+                        <option value="expense">Витрата</option>
+                        <option value="income">Дохід</option>
+                    </select>
+                </div>
+
+                <div class="categories-scroll" id="categoryList">
+                    <button type="button" class="category-btn active" data-cat="Продукти">🛒<span>Продукти</span></button>
+                    <button type="button" class="category-btn" data-cat="Кафе">☕<span>Кафе</span></button>
+                    <button type="button" class="category-btn" data-cat="Транспорт">🚌<span>Транспорт</span></button>
+                    <button type="button" class="category-btn" data-cat="Розваги">🎬<span>Розваги</span></button>
+                </div>
+
+                <button type="submit" class="btn-submit">Зберегти</button>
+            </form>
+
+            <div class="progress-container">
+                <div class="budget-info">
+                    <span>Бюджет місяця:</span>
+                    <span id="budgetText">12,000 / 20,000 ₴</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Колонка 2: Аналітика (Chart.js) -->
+        <div class="card">
+            <h3>Структура витрат</h3>
+            <div class="chart-wrapper">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Колонка 3: Останні транзакції -->
+        <div class="card">
+            <h3>Останні транзакції</h3>
+            <ul class="transaction-list" id="txList">
+                <!-- Транзакції завантажуються з JS -->
+            </ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
